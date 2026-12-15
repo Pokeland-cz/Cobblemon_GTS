@@ -192,7 +192,7 @@ public class List extends Subcommand {
 		ServerPlayer player = context.getSource().getPlayer();
 
 		int slot = IntegerArgumentType.getInteger(context, "slot") - 1;
-		double price = FloatArgumentType.getFloat(context, "price");
+		double price = Gts.config.roundAmount(FloatArgumentType.getFloat(context, "price"));
 
 		PlayerPartyStore party = Cobblemon.INSTANCE.getStorage().getParty(player);
 		Pokemon pokemon = party.get(slot);
@@ -329,7 +329,7 @@ public class List extends Subcommand {
 	public int runItem(CommandContext<CommandSourceStack> context) {
 		ServerPlayer player = context.getSource().getPlayer();
 		int amount = IntegerArgumentType.getInteger(context, "amount");
-		double price = FloatArgumentType.getFloat(context, "price");
+		double price = Gts.config.roundAmount(FloatArgumentType.getFloat(context, "price"));
 
 		int stackSize;
 

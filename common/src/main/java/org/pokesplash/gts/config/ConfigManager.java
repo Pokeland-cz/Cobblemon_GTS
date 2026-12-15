@@ -45,8 +45,8 @@ public class ConfigManager {
                          }
                     }
 
-                    // Older configs don't have the icon options yet, write them so they are visible.
-                    if (!json.has("usePackIcons") || !json.has("packIconItem")) {
+                    // Older configs don't have these options yet, write them so they are visible.
+                    if (!json.has("usePackIcons") || !json.has("packIconItem") || !json.has("roundAmounts")) {
                         requiresWrite.set(true);
                     }
 

@@ -237,11 +237,11 @@ public abstract class GtsAPI {
 	private static boolean transferFunds(UUID seller, UUID buyer, double amount) {
 		boolean takeSuccess = GtsEconomyProvider.getHighestEconomy().remove(buyer, amount);
 		boolean giveSuccess = GtsEconomyProvider.getHighestEconomy().add(seller,
-				(1 - Gts.config.getTaxRate()) * amount);
+				Gts.config.getAmountAfterTax(amount));
 
 		if (!takeSuccess && giveSuccess) {
 			GtsEconomyProvider.getHighestEconomy().remove(seller,
-					(1 - Gts.config.getTaxRate()) * amount);
+					Gts.config.getAmountAfterTax(amount));
 		}
 
 		if (takeSuccess && !giveSuccess) {
@@ -264,7 +264,7 @@ public abstract class GtsAPI {
 	private static void revertFundTransfer(UUID seller, UUID buyer, double amount) {
 		GtsEconomyProvider.getHighestEconomy().add(buyer, amount);
 		GtsEconomyProvider.getHighestEconomy().remove(seller,
-				(1 - Gts.config.getTaxRate()) * amount);
+				Gts.config.getAmountAfterTax(amount));
 	}
 
 	/**

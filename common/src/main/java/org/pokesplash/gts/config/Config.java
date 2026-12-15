@@ -33,6 +33,7 @@ public class Config {
 	private Webhook discord; // Config settings for using discord webhooks.
 	private boolean showBreedable; // Should GTS look for "breedable" tag.
 	private double taxRate; // How much the seller should be taxed after a sale.
+	private boolean roundAmounts; // Round listing prices and what the seller gets after tax to whole numbers.
 	private double minPrice1IV; // The minimum price of a pokemon with one full stat (31 IVs)
 	private double minPrice2IV; // The minimum price of a pokemon with two full stat (31 IVs)
 	private double minPrice3IV; // The minimum price of a pokemon with three full stat (31 IVs)
@@ -65,6 +66,7 @@ public class Config {
 		maxListingsPerPlayer = 8;
 		listingDuration = 72;
 		taxRate = 0.1;
+		roundAmounts = true;
 		minPrice1IV = 10000;
 		minPrice2IV = 20000;
 		minPrice3IV = 30000;
@@ -202,6 +204,28 @@ public class Config {
 
 	public double getTaxRate() {
 		return taxRate;
+	}
+
+	public boolean isRoundAmounts() {
+		return roundAmounts;
+	}
+
+	/**
+	 * Rounds an amount of money to a whole number (half up) if roundAmounts is enabled.
+	 * @param amount The amount to round.
+	 * @return The whole amount, or the unchanged amount if rounding is disabled.
+	 */
+	public double roundAmount(double amount) {
+		// The tiny extra makes up for binary fractions: a half stored as 0.49999999999 still rounds up.
+		return roundAmounts ? Math.floor(amount + 0.5 + 0.000001) : amount;
+	}
+
+	/**
+	 * The amount the seller gets for a listing after tax.
+	 * @param price The price the buyer pays.
+	 */
+	public double getAmountAfterTax(double price) {
+		return roundAmount((1 - taxRate) * price);
 	}
 
 	public boolean isEnablePokemonSales() {
