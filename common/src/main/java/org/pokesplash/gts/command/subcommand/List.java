@@ -158,6 +158,8 @@ public class List extends Subcommand {
 				return 1;
 			}
 
+			int maxListings = Gts.permissions.getMaxListings(context.getSource().getPlayer());
+
 			int totalListings = Gts.listings.getListingsByPlayer(context.getSource().getPlayer().getUUID()).size();
 
 			java.util.List<Listing> expiredListings = Gts.listings.getExpiredListingsOfPlayer(
@@ -167,10 +169,10 @@ public class List extends Subcommand {
 
 			if (totalListings +
 					totalExpiredListings >=
-					Gts.config.getMaxListingsPerPlayer()) {
+					maxListings) {
 				context.getSource().sendSystemMessage(Component.literal(
-						Utils.formatPlaceholders(Gts.language.getMaximumListings(), 0, null,
-								context.getSource().getPlayer().getDisplayName().getString(), null)));
+						Utils.formatMaximumListings(maxListings,
+								context.getSource().getPlayer().getDisplayName().getString())));
 				return 1;
 			}
 
@@ -463,6 +465,8 @@ public class List extends Subcommand {
 			// Finds the amount of stacks to create.
 			int numberOfStacks = amount / stackSize;
 
+			int maxListings = Gts.permissions.getMaxListings(player);
+
 			// For each stack, create a listing.
 			for (int i = 0; i < numberOfStacks; i++) {
 
@@ -470,10 +474,10 @@ public class List extends Subcommand {
 				int totalExpiredListings = Gts.listings.getExpiredListingsOfPlayer(player.getUUID()).size();
 
 				// If they exceed max listings, prevent any more.
-				if (totalActiveListings + totalExpiredListings >= Gts.config.getMaxListingsPerPlayer()) {
+				if (totalActiveListings + totalExpiredListings >= maxListings) {
 					context.getSource().sendSystemMessage(Component.literal(
-							Utils.formatPlaceholders(Gts.language.getMaximumListings(), 0, null,
-									context.getSource().getPlayer().getDisplayName().getString(), null)));
+							Utils.formatMaximumListings(maxListings,
+									context.getSource().getPlayer().getDisplayName().getString())));
 					break;
 				}
 

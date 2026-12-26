@@ -13,6 +13,7 @@ Global Trading System (GTS) pro [Cobblemon](https://cobblemon.com/): hráči si 
 - Nastavitelné minimální ceny podle IV, skryté schopnosti a konkrétních předmětů
 - Seznam zakázaných předmětů
 - Moderace
+- Limit nabídek na hráče (`maxListingsPerPlayer`), na Fabricu ho pro ranky přepíše meta oprávnění `gts.max_listings` (LuckPerms)
 - Volitelný web pro procházení, nákup a rušení nabídek Pokémonů a nástěnka WTB/WTS (koupím/prodám)
 
 ## Web

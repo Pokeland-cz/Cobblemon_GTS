@@ -378,6 +378,17 @@ public abstract class Utils {
 	}
 
 	/**
+	 * The "too many listings" message with the limit of a specific player, which may differ from the config.
+	 */
+	public static String formatMaximumListings(int maxListings, String seller) {
+		String message = Gts.language.getMaximumListings();
+		if (message != null) {
+			message = message.replace("{max_listings}", String.valueOf(maxListings));
+		}
+		return formatPlaceholders(message, 0, null, seller, null);
+	}
+
+	/**
 	 * Converts a string to an ItemStack.
 	 * @param id The id of the item.
 	 * @return The ItemStack that has been created.

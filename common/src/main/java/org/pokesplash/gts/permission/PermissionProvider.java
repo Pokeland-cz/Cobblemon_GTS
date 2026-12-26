@@ -1,6 +1,7 @@
 package org.pokesplash.gts.permission;
 
 import net.minecraft.server.level.ServerPlayer;
+import org.pokesplash.gts.Gts;
 
 import java.util.HashMap;
 
@@ -8,6 +9,9 @@ import java.util.HashMap;
  * Class that stores all of the GTS permissions.
  */
 public abstract class PermissionProvider {
+
+    /** Permission metadata key that overrides maxListingsPerPlayer from the config. */
+    public static final String MAX_LISTINGS_META = "gts.max_listings";
 
     private HashMap<String, GtsPermission> permissions;
 
@@ -39,4 +43,12 @@ public abstract class PermissionProvider {
     }
 
     public abstract boolean hasPermission(ServerPlayer player, String base);
+
+    /**
+     * The maximum number of listings (active and expired) the player may have.
+     * Loaders with a metadata-capable permission API override this to read {@link #MAX_LISTINGS_META}.
+     */
+    public int getMaxListings(ServerPlayer player) {
+        return Gts.config.getMaxListingsPerPlayer();
+    }
 }

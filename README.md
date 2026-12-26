@@ -12,6 +12,7 @@ A Global Trading System mod for [Cobblemon](https://cobblemon.com/) that allows 
 - Configurable minimum prices for IVs, Hidden Ability, Specified Items.
 - Item Blacklist
 - Moderation
+- Listing limit per player (`maxListingsPerPlayer`); on Fabric the permission meta `gts.max_listings` (LuckPerms) overrides it for ranks
 - Optional website for browsing, buying and cancelling Pokemon listings and a WTB/WTS trade board
 
 ## Website

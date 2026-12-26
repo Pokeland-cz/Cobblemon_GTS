@@ -29,33 +29,44 @@ public class ListingsProvider {
 	}
 
 	/**
-	 * Relists all expired listings of a player.
+	 * Relists expired listings of a player, oldest first, up to the player's listing limit.
+	 * Listings that do not fit stay expired and can still be collected.
 	 * @param player The player that the expired listings should be relisted.
+	 * @param maxListings The most active listings the player may have afterwards.
+	 * @return The number of listings left expired because of the limit.
 	 */
-	public void relistAllExpiredListings(UUID player) {
+	public int relistExpiredListings(UUID player, int maxListings) {
 		ArrayList<Listing> expired = getExpiredListings().get(player);
 
 		if (expired == null) {
-			return;
+			return 0;
 		}
+
+		int free = Math.max(0, maxListings - getListingsByPlayer(player).size());
+		int left = Math.max(0, expired.size() - free);
+		List<Listing> toRelist = new ArrayList<>(expired.subList(0, expired.size() - left));
 
 		if (ListingAPI.getHighestPriority() != null) {
 
-			List<Listing> clonedList = expired.stream().map(Listing::deepClone).toList();
+			List<Listing> clonedList = toRelist.stream().map(Listing::deepClone).toList();
 
 			for (Listing listing : clonedList) {
 				listing.renewEndTime();
 				ListingAPI.getHighestPriority().update(listing);
 			}
-			return;
+			return left;
 		}
 
-		for (Listing listing : expired) {
+		for (Listing listing : toRelist) {
 			listing.renewEndTime();
 			addListing(listing);
+			removeExpiredListing(listing);
 		}
 
-		delExpiredListing(player);
+		if (left == 0) {
+			delExpiredListing(player);
+		}
+		return left;
 	}
 
 	/**
